@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PocketPT — Powered by Frankie | Your AI Personal Trainer</title>
-  <meta name="description" content="PocketPT powered by Frankie. Your AI Personal Trainer built by a real PT. Personalised coaching, smart nutrition, readiness scoring and more — always on, always personal." />
-  <meta property="og:title" content="PocketPT — Powered by Frankie" />
+  <title>Frankie | Your AI Personal Trainer</title>
+  <meta name="description" content="Frankie. Your AI Personal Trainer built by a real PT. Personalised coaching, smart nutrition, readiness scoring and more — always on, always personal." />
+  <meta property="og:title" content="Frankie — Your AI Personal Trainer" />
   <meta property="og:description" content="Your AI Personal Trainer. Always on. Always personal." />
   <meta property="og:url" content="https://frankieapp.ai" />
   <meta property="og:type" content="website" />
@@ -13,7 +13,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PocketPT — Powered by Frankie" />
+  <meta name="twitter:title" content="Frankie — Your AI Personal Trainer" />
   <meta name="twitter:description" content="Your AI Personal Trainer. Always on. Always personal." />
   <meta name="twitter:image" content="https://frankieapp.ai/assets/images/og_image.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
@@ -62,6 +62,8 @@
       transition: box-shadow 0.3s;
     }
     nav.scrolled { box-shadow: 0 4px 28px rgba(15,23,42,0.07); }
+    .nav-logo { display: inline-flex; align-items: center; gap: 9px; }
+    .nav-icon { width: 26px; height: 26px; border-radius: 7px; }
     .nav-logo {
       font-weight: 800; font-size: 16px; letter-spacing: -0.4px;
       text-decoration: none; color: var(--navy);
@@ -429,8 +431,8 @@
     .wearables { padding: 120px 36px; background: var(--bg); }
     .wearables .inner { max-width: var(--max-w); margin: 0 auto 60px; text-align: center; }
     .wearables-grid {
-      max-width: var(--max-w); margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      max-width: 620px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
     }
     .wearable-card {
       background: var(--bg-alt); border-radius: 24px; padding: 36px 24px 28px;
@@ -580,7 +582,6 @@
       .hero, .showcase, .all-features, .faq, .cta-final, .founder, .app-experience, .wearables { padding-left: 20px; padding-right: 20px; }
       .trust, .cta-strip, footer { padding-left: 20px; padding-right: 20px; }
 
-      .wearables-grid { grid-template-columns: repeat(2, 1fr); }
 
       .hero-inner { flex-direction: column; text-align: center; gap: 56px; }
       .hero-eyebrow { margin-left: auto; margin-right: auto; }
@@ -622,6 +623,7 @@
       .showcase { padding-top: 88px; padding-bottom: 88px; }
       .features-grid { grid-template-columns: 1fr; }
       .trust-inner { grid-template-columns: 1fr; }
+      .wearables-grid { grid-template-columns: 1fr; max-width: 360px; }
       .trust-item { padding: 0; }
       .screens-stage .screen-wrap:nth-child(1),
       .screens-stage .screen-wrap:nth-child(5) { display: none; }
@@ -642,7 +644,7 @@
 
 <!-- ── NAV ──────────────────────────────────────────────────────── -->
 <nav id="top-nav">
-  <a class="nav-logo" href="#">PocketPT <span class="dot">•</span> Frankie</a>
+  <a class="nav-logo" href="#"><img class="nav-icon" src="assets/images/favicon-32.png" alt="" width="26" height="26" />Frankie</a>
   <div class="nav-right">
     <a class="nav-link" href="#features">Features</a>
     <a class="nav-link" href="#story">Our Story</a>
@@ -682,7 +684,7 @@
 
     <div class="hero-mockup slide-r">
       <div class="phone-hero">
-        <img src="assets/images/IMG_3825.PNG" alt="PocketPT home screen showing readiness and coaching" />
+        <img src="assets/images/IMG_3825.PNG" alt="Frankie home screen showing readiness and coaching" />
       </div>
       <div class="hero-glow"></div>
     </div>
@@ -866,7 +868,7 @@
   <div class="cta-strip-inner">
     <div>
       <h3>Your first session is waiting.</h3>
-      <p>Download PocketPT and meet Frankie in under two minutes.</p>
+      <p>Download Frankie and have your first coaching session in under two minutes.</p>
     </div>
     <a class="btn-store inverted" href="#download" title="Download on the App Store">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -928,7 +930,7 @@
   <div class="inner fade-up">
     <p class="kicker">Integrations</p>
     <h2 class="sec-h2">Works with the devices<br>you already wear.</h2>
-    <p class="sec-sub">Frankie pulls data from your wearable to sharpen every recommendation — readiness, sleep, HRV, and activity, all in one place.</p>
+    <p class="sec-sub">Frankie reads sleep, HRV, heart rate and activity from Apple Health and WHOOP, so any watch or ring that writes to Apple Health feeds your readiness too.</p>
   </div>
 
   <div class="wearables-grid">
@@ -963,46 +965,6 @@
       <h4>WHOOP</h4>
       <p>Recovery, strain, HRV, resting heart rate &amp; sleep, straight into your readiness</p>
       <span class="wearable-badge live"><span class="badge-dot"></span>Connected</span>
-    </div>
-
-    <!-- Garmin -->
-    <div class="wearable-card soon fade-up">
-      <div class="wearable-icon-wrap">
-        <svg width="48" height="60" viewBox="0 0 48 60" fill="none" style="color:inherit">
-          <path d="M18 14V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <path d="M18 46v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="24" cy="30" r="16" stroke="currentColor" stroke-width="2"/>
-          <circle cx="24" cy="30" r="12" fill="currentColor" opacity="0.07"/>
-          <line x1="24" y1="20" x2="24" y2="21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="24" y1="38.5" x2="24" y2="40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="14" y1="30" x2="15.5" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="32.5" y1="30" x2="34" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="24" y1="24" x2="24" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <line x1="24" y1="30" x2="28" y2="33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="24" cy="30" r="1.5" fill="currentColor"/>
-        </svg>
-      </div>
-      <h4>Garmin</h4>
-      <p>Run metrics, body battery, training load, HRV &amp; sleep tracking</p>
-      <span class="wearable-badge soon-badge"><span class="badge-dot"></span>Coming Soon</span>
-    </div>
-
-    <!-- Fitbit / Google -->
-    <div class="wearable-card soon fade-up">
-      <div class="wearable-icon-wrap">
-        <svg width="38" height="60" viewBox="0 0 38 60" fill="none" style="color:inherit">
-          <path d="M14 18V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <path d="M14 42v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <rect x="7" y="16" width="24" height="28" rx="10" stroke="currentColor" stroke-width="2"/>
-          <rect x="11" y="20" width="16" height="20" rx="7" fill="currentColor" opacity="0.08"/>
-          <circle cx="19" cy="27" r="2" fill="currentColor" opacity="0.45"/>
-          <circle cx="19" cy="30" r="2" fill="currentColor" opacity="0.65"/>
-          <circle cx="19" cy="33" r="2" fill="currentColor" opacity="0.35"/>
-        </svg>
-      </div>
-      <h4>Fitbit</h4>
-      <p>Activity, sleep stages, resting heart rate &amp; SpO₂ via Google Fit</p>
-      <span class="wearable-badge soon-badge"><span class="badge-dot"></span>Coming Soon</span>
     </div>
 
   </div>
@@ -1140,7 +1102,7 @@
     <div class="cta-final-text fade-up">
       <p class="kicker light">Get started</p>
       <h2>Ready to meet<br><em>Frankie?</em></h2>
-      <p>Download PocketPT and get your first personalised coaching session in minutes. Free on iOS — no subscription required to get started.</p>
+      <p>Download Frankie and get your first personalised coaching session in minutes. Free on iOS — no subscription required to get started.</p>
       <a class="btn-store inverted" href="#download" title="Download on the App Store">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
           <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.78 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z" fill="currentColor"/>
@@ -1160,7 +1122,7 @@
 <!-- ── FOOTER ─────────────────────────────────────────────────────── -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-logo">PocketPT <span class="dot">•</span> Frankie</div>
+    <div class="footer-logo">Frankie</div>
     <nav class="footer-links" aria-label="Footer navigation">
       <a href="#features">Features</a>
       <a href="#story">Our Story</a>
@@ -1171,7 +1133,7 @@
     </nav>
     <p class="footer-copy">
       © 2025–2026 POCKET PT LTD. All rights reserved.<br>
-      PocketPT — powered by Frankie | frankieapp.ai
+      Frankie is made by POCKET PT LTD | frankieapp.ai
     </p>
   </div>
 </footer>
