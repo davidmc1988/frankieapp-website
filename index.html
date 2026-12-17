@@ -125,7 +125,7 @@ function load(el, n, loop) {
   const have = [...el.children].find(c => c.dataset.n === n); if (have) return have;
   const v = document.createElement('video'); v.dataset.n = n; v.muted = v.playsInline = true; v.loop = !!loop; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.ariaHidden = 'true'; v.style.opacity = 0;
-  v.src = DIR + n + EXT; el.append(v); return v;
+  v.src = DIR + n + EXT + '?v=2'; el.append(v); return v;
 }
 // Starts a clip and resolves once it is on screen, with: at(s) = s seconds in, end() = finished.
 async function play(el, n, loop) {
