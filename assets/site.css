@@ -99,7 +99,7 @@ section.site{position:relative;overflow:hidden}
 #page{container:page/inline-size;background:var(--cream);margin:0 auto;overflow:clip}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-h1.big,h2.lead{margin:0}.store{text-decoration:none}
+h1.big,h2.lead{margin:0}.store,.gold{text-decoration:none}
 .skip{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;color:var(--navy);padding:12px 18px;border-radius:10px}.skip:focus{left:12px}
 .nav{position:sticky;top:0;z-index:30;background:rgba(255,248,243,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
