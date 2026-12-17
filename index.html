@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
   <div class="copy"><h1 class="big">Frankie,<br>your AI coach.</h1><div class="sub">Always on, always personal.</div>
   <p>Plans your training, helps with food, reads your recovery and checks in on your mind.</p><a class="store" href="#download">Coming soon to the App Store</a></div>
   <div class="stage"><div class="phone"><img src="assets/home/app_home.webp" alt="Frankie home screen with a readiness score of 73"></div>
-  <img id="walker" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Frankie walks in and waves"></div></div>
+  <span class="fr" id="walker"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Frankie walks in and waves"></span></div></div>
 </section>
 
 <section class="site four"><div class="wrap"><h2 class="lead">One coach for all of it</h2>
@@ -59,7 +59,7 @@
     <div class="chip" id="chip"></div>
     <div class="stats"><div><b id="km">0.00</b>km</div><div><b>5:31</b>/km avg</div><div><b id="tm">0:00</b>time</div></div>
   </div></div>
-  <img id="runner" src="assets/home/runner_still.webp" alt="Frankie in running gear, jogging on a track"></section>
+  <span class="fr" id="runner"><img src="assets/home/runner_still.webp" alt="Frankie in running gear, jogging on a track"></span></section>
 <section class="site more" id="more"><div class="wrap"><div class="top"><h2 class="lead">Everything else, in one place</h2><div class="arr"><button type="button" id="prev" aria-label="Previous"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg></button><button type="button" id="next" aria-label="Next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></button></div></div>
   <div class="tabs" id="tabs"><button type="button" aria-pressed="true">Nutrition</button><button type="button" aria-pressed="false">Recovery</button><button type="button" aria-pressed="false">Mindset</button><button type="button" aria-pressed="false">Your cycle</button><button type="button" aria-pressed="false">Chat</button><button type="button" aria-pressed="false">Lessons</button></div></div>
   <div class="swipe" id="swipe" tabindex="0" role="group" aria-label="App screens, swipe sideways">
@@ -104,7 +104,7 @@
   <details><summary>What else is in the app?</summary><p>A 3D body you can tap to see which exercises train each muscle, tests for things like jump height and reaction time, an Apple Watch app, and Siri shortcuts.</p></details>
 </div></div></section>
 
-<section class="site end" id="download"><div class="wrap"><div class="copy"><h2 class="lead">Ready to meet Frankie?</h2><a class="store" id="cheerbtn" href="#download">Coming soon to the App Store</a></div><img id="cheer" src="assets/home/idle_still.webp" alt="Frankie standing by the button"></div></section>
+<section class="site end" id="download"><div class="wrap"><div class="copy"><h2 class="lead">Ready to meet Frankie?</h2><a class="store" id="cheerbtn" href="#download">Coming soon to the App Store</a></div><span class="fr" id="cheer"><img src="assets/home/idle_still.webp" alt="Frankie standing by the button"></span></div></section>
 </main>
 <footer><div class="wrap"><nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy_policy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="delete-account.html">Delete your account</a><a href="mailto:hello@frankieapp.ai">hello@frankieapp.ai</a><a href="tel:+447966587382">07966 587382</a></nav>
 <p>Frankie is made by POCKET PT LTD, registered in England and Wales, company number 17270311.<br>Registered office: 128 City Road, London, United Kingdom, EC1V 2NX.</p>
@@ -116,32 +116,52 @@
 const APP_STORE_URL = '';
 if (APP_STORE_URL) document.querySelectorAll('.store, .cta').forEach(a => { a.href = APP_STORE_URL; if (a.matches('.store')) a.textContent = 'Download on the App Store'; });
 
-const DIR = 'assets/home/', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = id => document.getElementById(id), blobs = {};
-// A fresh object URL each time makes an animated picture start from its first frame.
-const load = n => blobs[n] ??= fetch(DIR + n + '.webp').then(r => { if (!r.ok) throw 0; return r.blob(); }).catch(() => null);
-async function play(img, n) {
-  const b = await load(n), old = img.dataset.u;
-  const u = b ? URL.createObjectURL(b) : DIR + n + '.webp?' + Date.now();
-  const t = new Image(); t.src = u; try { await t.decode(); } catch {}
-  img.src = u; if (b) img.dataset.u = u; else delete img.dataset.u;
-  if (old) setTimeout(() => URL.revokeObjectURL(old), 500);
+const DIR = 'assets/home/', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = id => document.getElementById(id);
+// Frankie's clips are see-through video: HEVC for Safari and iPhone, VP9 for everyone else.
+// If a browser won't play one (an iPhone in Low Power Mode, say), the same clip runs as an animated picture.
+const EXT = 'webkitSetPresentationMode' in HTMLVideoElement.prototype ? '.mp4' : '.webm';
+const pic = el => el.querySelector('img'), show = (el, x) => [...el.children].forEach(c => c.style.opacity = c === x ? 1 : 0);
+function load(el, n, loop) {
+  const have = [...el.children].find(c => c.dataset.n === n); if (have) return have;
+  const v = document.createElement('video'); v.dataset.n = n; v.muted = v.playsInline = true; v.loop = !!loop; v.preload = 'auto';
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.ariaHidden = 'true'; v.style.opacity = 0;
+  v.src = DIR + n + EXT; el.append(v); return v;
 }
-const still = (img, n) => { img.src = DIR + n + '_still.webp'; };
+// Starts a clip and resolves once it is on screen, with: at(s) = s seconds in, end() = finished.
+async function play(el, n, loop) {
+  const v = load(el, n, loop), me = el.tok = (el.tok || 0) + 1; el.cur = v;
+  try {
+    if (v.error) throw 0;
+    v.currentTime = 0;
+    const up = new Promise(r => v.requestVideoFrameCallback ? v.requestVideoFrameCallback(r) : v.addEventListener('timeupdate', r, {once: true}));
+    await v.play(); await Promise.race([up, wait(1500)]);
+    if (el.tok !== me) return el.cur !== v && v.pause(), {at: () => new Promise(() => {}), end: () => new Promise(() => {})};
+    show(el, v); [...el.querySelectorAll('video')].forEach(o => o !== v && o.pause());
+    const until = ok => new Promise(r => { const f = () => { if (ok()) { v.removeEventListener('timeupdate', f); v.removeEventListener('ended', f); r(); } }; v.addEventListener('timeupdate', f); v.addEventListener('ended', f); f(); });
+    return {at: t => until(() => v.ended || v.currentTime >= t), end: () => until(() => v.ended)};
+  } catch {
+    const i = pic(el), u = DIR + n + '.webp?' + Date.now(), t = new Image(); t.src = u; try { await t.decode(); } catch {}
+    if (el.tok === me) { i.src = u; show(el, i); }
+    const t0 = performance.now(), left = s => wait(Math.max(0, s * 1000 - (performance.now() - t0)));
+    return {at: left, end: () => left(n === 'cheer' ? 5.1 : 8.5)};
+  }
+}
+function still(el, n) { el.tok = (el.tok || 0) + 1; el.querySelectorAll('video').forEach(v => v.pause()); const i = pic(el); i.src = DIR + n + '_still.webp'; show(el, i); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const seen = (el, fn, off) => new IntersectionObserver(e => e[0].isIntersecting ? fn() : off?.(), {threshold: .35}).observe(el);
+const seen = (el, fn, off) => new IntersectionObserver(e => { e = e[e.length - 1]; if (e.intersectionRatio >= .34) fn(); else if (!e.isIntersecting) off?.(); }, {threshold: [0, .35]}).observe(el);
 
 // Frankie walks out and waves
 let walk = 0;
 async function popOut() {
   const me = ++walk, w = $('walker');
   if (calm) { w.style.zIndex = 3; return still(w, 'walk'); }
-  // On a slow connection, show Frankie standing there rather than an empty space, then wave.
-  const quick = await Promise.race([load('walk_in').then(b => !!b), wait(2500)]);
-  if (!quick) { w.style.zIndex = 3; still(w, 'walk'); await load('wave'); return play(w, 'wave'); }
-  load('wave');
+  // On a slow connection, show Frankie standing there until the walk is ready.
+  const v = load(w, 'walk_in'), ready = new Promise(r => { if (v.readyState > 2 || v.error) r(1); v.oncanplay = v.onerror = () => r(1); });
+  if (!await Promise.race([ready, wait(2500)])) { w.style.zIndex = 3; still(w, 'walk'); return play(w, 'wave', true); }
+  load(w, 'wave', true);
   // Behind the phone while walking out, then in front once clear of it, so the wave isn't hidden.
-  w.style.zIndex = 1; await play(w, 'walk_in'); await wait(3500); if (me !== walk) return;
-  w.style.zIndex = 3; await wait(3550); if (me === walk) play(w, 'wave');
+  w.style.zIndex = 1; const c = await play(w, 'walk_in'); await c.at(3.5); if (me !== walk) return;
+  w.style.zIndex = 3; await c.end(); if (me === walk) play(w, 'wave', true);
 }
 popOut();
 
@@ -162,12 +182,13 @@ async function mapRun() {
 mapAt(calm ? 1 : 0);
 
 // The runner goes when you reach the track, and again if you come back later
-const r = $('runner'); let running = false;
+const r = $('runner'); let running = 0, runs = 0;
 async function sprint() {
-  if (running) return; running = true; r.style.visibility = ''; mapRun();
-  await play(r, 'runner'); if (calm) return; await wait(7050); r.style.visibility = 'hidden'; running = false;
+  if (running) return; const me = running = ++runs; mapRun();
+  const c = await play(r, 'runner'); await c.end(); if (running !== me) return;
+  show(r, null); running = 0; // gone: the clip has finished, so Frankie is fully off the screen
 }
-if (!calm) { seen($('run'), sprint, () => { if (!running) { still(r, 'runner'); r.style.visibility = ''; mapAt(0); } }); seen($('train'), () => load('runner')); }
+if (!calm) { seen($('run'), sprint, () => { running = 0; mapTok++; mapAt(0); still(r, 'runner'); }); seen($('train'), () => load(r, 'runner')); }
 
 // Swipe row: names, arrows and the icons at the top all move it
 const sw = $('swipe'), cards = [...sw.children], tabs = [...$('tabs').children]; let cur = 0;
@@ -195,10 +216,10 @@ look(0); if (!calm) lt = setInterval(() => look((li + 1) % looks.length), 2600);
 seen($('pod'), () => { if (!calm) $('pod').play().catch(() => {}); }, () => $('pod').pause());
 
 // Cheer
-let busy = false, idleOn = false; const ch = $('cheer');
-async function cheer() { if (busy || calm) return; busy = true; await play(ch, 'cheer'); await wait(5082); await play(ch, 'idle'); busy = false; }
+let busy = false; const ch = $('cheer');
+async function cheer() { if (busy || calm) return; busy = true; const c = await play(ch, 'cheer'); await c.end(); await play(ch, 'idle', true); busy = false; }
 $('cheerbtn').onclick = e => { if (!APP_STORE_URL) e.preventDefault(); cheer(); }; $('cheerbtn').onpointerenter = cheer;
-seen(ch, () => { if (!idleOn && !calm) { idleOn = true; play(ch, 'idle'); load('cheer'); } });
+seen(ch, () => { if (!busy && !calm) { play(ch, 'idle', true); load(ch, 'cheer'); } }, () => ch.querySelectorAll('video').forEach(v => v.loop && v.pause()));
 </script>
 </body>
 </html>
