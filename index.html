@@ -134,8 +134,11 @@ const seen = (el, fn, off) => new IntersectionObserver(e => e[0].isIntersecting 
 let walk = 0;
 async function popOut() {
   const me = ++walk, w = $('walker');
-  if (calm) return play(w, 'idle_still');
-  await Promise.all([load('walk_in'), load('wave')]); if (me !== walk) return;
+  if (calm) { w.style.zIndex = 3; return still(w, 'walk'); }
+  // On a slow connection, show Frankie standing there rather than an empty space, then wave.
+  const quick = await Promise.race([load('walk_in').then(b => !!b), wait(2500)]);
+  if (!quick) { w.style.zIndex = 3; still(w, 'walk'); await load('wave'); return play(w, 'wave'); }
+  load('wave');
   // Behind the phone while walking out, then in front once clear of it, so the wave isn't hidden.
   w.style.zIndex = 1; await play(w, 'walk_in'); await wait(3500); if (me !== walk) return;
   w.style.zIndex = 3; await wait(3550); if (me === walk) play(w, 'wave');
