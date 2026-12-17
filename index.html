@@ -155,12 +155,13 @@ let walk = 0;
 async function popOut() {
   const me = ++walk, w = $('walker');
   if (calm) { w.style.zIndex = 3; return still(w, 'walk'); }
-  // On a slow connection, show Frankie standing there until the walk is ready.
-  const v = load(w, 'walk_in'), ready = new Promise(r => { if (v.readyState > 2 || v.error) r(1); v.oncanplay = v.onerror = () => r(1); });
-  if (!await Promise.race([ready, wait(2500)])) { w.style.zIndex = 3; still(w, 'walk'); return play(w, 'wave', true); }
+  // Ask the walk to play straight away: iPhones don't load a video, or say it is ready, until it is told to play.
+  // Only on a really slow connection does Frankie stand there and wave instead.
+  w.style.zIndex = 1; const c = await Promise.race([play(w, 'walk_in'), wait(5000)]);
+  if (!c) { w.style.zIndex = 3; still(w, 'walk'); return play(w, 'wave', true); }
   load(w, 'wave', true);
   // Behind the phone while walking out, then in front once clear of it, so the wave isn't hidden.
-  w.style.zIndex = 1; const c = await play(w, 'walk_in'); await c.at(3.5); if (me !== walk) return;
+  await c.at(3.5); if (me !== walk) return;
   w.style.zIndex = 3; await c.end(); if (me === walk) play(w, 'wave', true);
 }
 popOut();
