@@ -84,7 +84,7 @@ section.site{position:relative;overflow:hidden}
  .copy,.pod .wrap>div{flex:none;width:100%}
  .pod video{align-self:center}
  .stage{flex:none;width:100%;max-width:430px;height:390px}.stage .phone{width:184px;border-width:7px;border-radius:34px}
- #walker{left:172px;height:226px}#runner{height:236px;bottom:52px;right:0}
+ #walker{left:172px;height:226px}#runner{height:236px;bottom:52px;right:9vw}
  .hero .wrap{gap:0}.hero .copy{display:contents}.hero .stage{order:1;margin-top:26px}.hero .copy p{order:2;margin-top:26px}.hero .store{order:3;margin-top:22px}
 }
 @container page (max-width:560px){
