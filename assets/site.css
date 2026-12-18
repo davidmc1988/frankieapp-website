@@ -74,7 +74,7 @@ section.site{position:relative;overflow:hidden}
 .end .wrap{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:48px}
 .fr{display:block}.fr>*{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 #walker{aspect-ratio:429/480}#runner{aspect-ratio:349/480}#cheer{position:relative;height:340px;aspect-ratio:371/440;flex:none}.end .copy{flex:0 1 640px;padding-bottom:48px}
-.meet{display:flex;align-items:center;gap:18px;margin-top:28px}.meet .store{margin-top:0}.avatar{flex:none;width:104px;height:auto;transform:translateY(-9px);filter:drop-shadow(0 10px 18px rgba(4,22,60,.22))}
+.meet{display:flex;align-items:center;gap:18px;margin-top:28px}.meet .store{margin-top:0}.avatar{flex:none;width:116px;height:auto;margin:-14px -6px -4px -6px}
 
 @container page (max-width:980px){
  .icons{grid-template-columns:1fr 1fr}
@@ -90,7 +90,7 @@ section.site{position:relative;overflow:hidden}
 @container page (max-width:560px){
  .swipe{gap:14px}.swipe article{flex-basis:80cqw;flex-direction:column;align-items:stretch;gap:24px;padding:26px 22px 28px;border-radius:28px;justify-content:space-between}.swipe article>div:first-child{flex:none}.swipe .phone{flex:none;width:196px;align-self:center;border-width:7px;border-radius:36px}.swipe h3{font-size:25px}.swipe p{font-size:16px;margin-top:10px}.arr{display:none}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-24px;margin-right:-24px;padding:4px 24px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;padding:0 14px}.sw{gap:6px;margin-top:16px}.sw button{width:44px;height:44px}
  .icons{gap:14px}.icons a{font-size:18px;gap:12px}.icons .ic{width:54px;height:54px;font-size:28px;border-radius:17px}
- .end .wrap{flex-direction:column;align-items:flex-start;gap:0}.end .copy{flex:none;width:100%;padding-bottom:40px}.avatar{width:80px;transform:translateY(-7px)}.meet{gap:14px}.meet .store{flex:1 1 auto;min-width:0;justify-content:center;text-align:center;padding:8px 16px;font-size:15.5px;text-wrap:balance}
+ .end .wrap{flex-direction:column;align-items:flex-start;gap:0}.end .copy{flex:none;width:100%;padding-bottom:40px}.avatar{width:90px;margin:-11px -5px -3px -5px}.meet{gap:14px}.meet .store{flex:1 1 auto;min-width:0;justify-content:center;text-align:center;padding:8px 16px;font-size:15.5px;text-wrap:balance}
 }
 #page{container:page/inline-size;background:var(--cream);margin:0 auto;overflow:clip}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
