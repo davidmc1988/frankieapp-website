@@ -21,6 +21,7 @@ section.site{position:relative;overflow:hidden}
 .phone{position:relative;border:9px solid var(--navy);border-radius:44px;overflow:hidden;background:var(--navy);box-shadow:0 28px 56px rgba(4,22,60,.26)}
 .phone{height:auto}.phone img{width:100%;height:auto;aspect-ratio:1179/2556}
 .stage .phone{position:absolute;left:0;top:0;width:264px;z-index:2}
+.stage .phone.back{left:236px;top:34px;width:228px;z-index:0;transform:perspective(1100px) rotateY(-24deg) rotateZ(4deg);transform-origin:left center;box-shadow:0 22px 44px rgba(4,22,60,.2)}
 #walker{position:absolute;left:246px;bottom:18px;height:360px;width:auto;max-width:none;z-index:1}
 .slot{position:absolute;z-index:3;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.94);color:var(--navy);font-size:12.5px;line-height:1.35;font-weight:700;text-align:center;border-radius:14px;padding:8px}
 
@@ -83,6 +84,7 @@ section.site{position:relative;overflow:hidden}
  .copy,.pod .wrap>div{flex:none;width:100%}
  .pod video{align-self:center}
  .stage{flex:none;width:100%;max-width:430px;height:390px}.stage .phone{width:184px;border-width:7px;border-radius:34px}
+ .stage .phone.back{left:160px;top:26px;width:158px}
  #walker{left:172px;height:226px}#runner{height:236px;bottom:52px}
  .hero .wrap{gap:0}.hero .copy{display:contents}.hero .stage{order:1;margin-top:26px}.hero .copy p{order:2;margin-top:26px}.hero .store{order:3;margin-top:22px}
 }
