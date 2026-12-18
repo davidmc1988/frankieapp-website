@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,10 +61,11 @@
   </div></div>
   <span class="fr" id="runner"><img src="assets/home/runner_still.webp" alt="Frankie in running gear, jogging on a track"></span></section>
 <section class="site more" id="more"><div class="wrap"><div class="top"><h2 class="lead">Everything else, in one place</h2><div class="arr"><button type="button" id="prev" aria-label="Previous"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg></button><button type="button" id="next" aria-label="Next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></button></div></div>
-  <div class="tabs" id="tabs"><button type="button" aria-pressed="true">Nutrition</button><button type="button" aria-pressed="false">Recovery</button><button type="button" aria-pressed="false">Side Quests</button><button type="button" aria-pressed="false">Make it yours</button><button type="button" aria-pressed="false">Mindset</button><button type="button" aria-pressed="false">Test yourself</button><button type="button" aria-pressed="false">Your cycle</button><button type="button" aria-pressed="false">Chat</button></div></div>
+  <div class="tabs" id="tabs"><button type="button" aria-pressed="true">Nutrition</button><button type="button" aria-pressed="false">Recovery</button><button type="button" aria-pressed="false">After a workout</button><button type="button" aria-pressed="false">Side Quests</button><button type="button" aria-pressed="false">Make it yours</button><button type="button" aria-pressed="false">Mindset</button><button type="button" aria-pressed="false">Test yourself</button><button type="button" aria-pressed="false">Your cycle</button><button type="button" aria-pressed="false">Chat</button></div></div>
   <div class="swipe" id="swipe" tabindex="0" role="group" aria-label="App screens, swipe sideways">
     <article id="eat" style="background:#E0F5EA"><div><h3>Log a meal in seconds.</h3><p>Take a photo, say it out loud or scan the barcode. Frankie can plan your meals and write the shopping list too.</p></div><div class="phone"><img src="assets/home/app_food.webp" loading="lazy" alt="Food page with the day's targets and meals"></div></article>
     <article id="recover" style="background:#FFF0CF"><div><h3>Know when to push and when to ease off.</h3><p>A readiness score each day from your sleep, your heart and how you feel, plus a map of which muscles are ready to go again. Works with Apple Health and WHOOP.</p></div><div class="phone"><img src="assets/home/app_recovery.webp" loading="lazy" alt="Recovery page with a map of which muscles are recovering, nearly there or ready"></div></article>
+    <article id="next" style="background:#E3E9FB"><div><h3>Finish strong, or wind down.</h3><p>When a session's done, Frankie suggests what's next: a short yoga flow to cool down, or a follow-along finisher if you've got more in you.</p></div><div class="phone"><video id="nextvid" muted loop playsinline preload="none" poster="assets/home/app_next.webp" aria-label="After a workout: swiping through yoga flows and follow-along finishers"><source src="assets/home/app_next.webm" type="video/webm"><source src="assets/home/app_next.mp4" type="video/mp4"></video></div></article>
     <article id="quests" class="dark"><div><h3>Side Quests, for when you want a challenge.</h3><p>Learn a skill one step at a time, from your first press-up to a handstand.</p></div><div class="phone"><img src="assets/home/app_quests.webp" loading="lazy" alt="Side Quests page with the steps towards a first ring muscle-up"></div></article>
     <article id="looks"><div><h3>Pick a colour. Make it yours.</h3><p>Every page in the app can have its own look, from light and airy to midnight blue.</p><div class="sw" id="sw"></div></div><div class="phone fade" id="lookphone"></div></article>
     <article id="mind" style="background:#E6E0FA"><div><h3>Train your mind as well.</h3><p>Breathing, guided resets and short lessons laid out as a path, plus brain exercises for memory, focus and reactions.</p></div><div class="phone fade" id="mindphone"><img class="on" src="assets/home/app_mind.webp" loading="lazy" alt="Mind page with an affirmation and lessons"><img src="assets/home/app_learn.webp" loading="lazy" alt="The lesson path, with Frankie on a bike"><img src="assets/home/app_quiz.webp" loading="lazy" alt="A quick-check question at the end of a lesson"></div></article>
@@ -206,6 +207,8 @@ function look(i) { li = i; $('looks').style.background = looks[i][2];
 look(0); if (!calm) lt = setInterval(() => look((li + 1) % looks.length), 2600);
 
 // The Mindset card turns through its screens
+// The after-a-workout clip plays only while its card is on screen (and never with reduced motion).
+{ const v = $('nextvid'); if (!calm) new IntersectionObserver(e => { e[e.length - 1].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, {threshold: .5}).observe(v); }
 const mp = [...$('mindphone').children]; let mi = 0;
 if (!calm) setInterval(() => { mi = (mi + 1) % mp.length; mp.forEach((x, k) => x.classList.toggle('on', k === mi)); }, 3200);
 
