@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -172,7 +172,7 @@ function mapAt(t, built = t > 0) {
 }
 async function mapRun() {
   const me = ++mapTok; if (calm) return mapAt(1);
-  mapAt(0); await wait(1100); if (me !== mapTok) return; mapAt(0, true); await wait(1100); if (me !== mapTok) return;
+  mapAt(0); await wait(350); if (me !== mapTok) return; mapAt(0, true); await wait(500); if (me !== mapTok) return;
   const t0 = performance.now(); (function step(now) { if (me !== mapTok) return; const t = Math.min(1, Math.max(.001, (now - t0) / 6000)); mapAt(t); if (t < 1) requestAnimationFrame(step); })(t0);
 }
 mapAt(calm ? 1 : 0);
