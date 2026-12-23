@@ -1,4 +1,4 @@
 {
-  "ios": { "min_build": 218, "latest_build": 218 },
+  "ios": { "min_build": 218, "latest_build": 218, "store_url": "https://apps.apple.com/app/id6787669250" },
   "android": { "min_build": 218, "latest_build": 218 }
 }
